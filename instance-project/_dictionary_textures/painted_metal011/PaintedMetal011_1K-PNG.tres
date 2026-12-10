@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" load_steps=7 format=3 uid="acg_xurliem6"]
+
+[ext_resource type="Texture2D" uid="uid://acg_nj76vdbr" id="Color" path="./PaintedMetal011_1K-PNG_Color.png"]
+[ext_resource type="Texture2D" uid="uid://acg_hkzl9yej" id="AmbientOcclusion" path="./PaintedMetal011_1K-PNG_AmbientOcclusion.png"]
+[ext_resource type="Texture2D" uid="uid://acg_lvuponry" id="Metalness" path="./PaintedMetal011_1K-PNG_Metalness.png"]
+[ext_resource type="Texture2D" uid="uid://acg_s7rtfveo" id="Displacement" path="./PaintedMetal011_1K-PNG_Displacement.png"]
+[ext_resource type="Texture2D" uid="uid://acg_uzj38nas" id="Roughness" path="./PaintedMetal011_1K-PNG_Roughness.png"]
+[ext_resource type="Texture2D" uid="uid://acg_8c1fvnbt" id="NormalGL" path="./PaintedMetal011_1K-PNG_NormalGL.png"]
+[resource]
+albedo_texture = ExtResource("Color")
+ao_enabled = true
+ao_texture = ExtResource("AmbientOcclusion")
+ao_texture_channel = 4
+metallic_texture = ExtResource("Metalness")
+metallic = 1.0
+metallic_texture_channel = 4
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_texture = ExtResource("NormalGL")
+normal_enabled = true
+heightmap_texture = ExtResource("Displacement")
+heightmap_scale = 1.0
+heightmap_enabled = true
