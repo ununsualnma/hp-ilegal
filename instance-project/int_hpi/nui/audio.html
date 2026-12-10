@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Áudio da clínica</title></head>
+<body>
+<script>
+"use strict";
+
+const loop = new Audio("clinic.wav");
+loop.loop = true;
+loop.preload = "none";
+let context, filter, gain, pauseTimer;
+
+window.addEventListener("message", ({ data }) => {
+    if (data?.clinicAudio !== true) return;
+    const volume = Math.max(0, Math.min(1, data.volume));
+    if (!context && volume === 0) return;
+
+    if (!context) {
+        context = new AudioContext();
+        filter = context.createBiquadFilter();
+        filter.type = "lowpass";
+        gain = context.createGain();
+        gain.gain.value = 0;
+        context.createMediaElementSource(loop).connect(filter).connect(gain).connect(context.destination);
+    }
+
+    clearTimeout(pauseTimer);
+    filter.frequency.setTargetAtTime(data.cutoff, context.currentTime, 0.14);
+    gain.gain.setTargetAtTime(volume, context.currentTime, 0.16);
+
+    if (volume > 0) {
+        if (context.state !== "running") context.resume().catch(() => {});
+        if (loop.paused) loop.play().catch(() => {});
+    } else {
+        pauseTimer = setTimeout(() => loop.pause(), 1000);
+    }
+});
+</script>
+</body>
+</html>
